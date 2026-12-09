@@ -1,0 +1,79 @@
+/* Azul principal do cabeçalho e rodapé */
+.bg-prefeitura {
+  background-color: #5272C4;
+}
+
+/* Botão Entrar transparente no cabeçalho */
+.btn-entrar {
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 6px;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+  
+}
+.nav-item,
+.navbar li {
+  list-style: none !important;
+}
+.btn-entrar:hover {
+  background-color: rgba(255, 255, 255, 0.15);
+  color: #FFFFFF;
+  border-color: #FFFFFF;
+  
+}
+
+/* Blocos cinzas suaves da página inicial */
+.bg-card-cinza {
+  background-color: #E2E5E9;
+}
+
+.text-titulo-azul {
+  color: #2B549E;
+}
+
+/* Botão Azul (Acompanhar) */
+.btn-prefeitura {
+  background-color: #1052B4;
+  color: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-prefeitura:hover {
+  background-color: #0c3f8c;
+  color: #FFFFFF;
+}
+
+/* Botão Laranja (Registrar Reclamação) */
+.btn-laranja {
+  background-color: #C25918;
+  color: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-laranja:hover {
+  background-color: #9e4610;
+  color: #FFFFFF;
+}
+
+/* Botão Verde (Enviar Sugestão) */
+.btn-verde {
+  background-color: #1B7A37;
+  color: #FFFFFF;
+  border-radius: 8px;
+  box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
+}
+
+.btn-verde:hover {
+  background-color: #145e2a;
+  color: #FFFFFF;
+}
+
+/* Links do rodapé */
+.link-rodape:hover {
+  color: #FFFFFF !important;
+  text-decoration: underline !important;
+}
+
