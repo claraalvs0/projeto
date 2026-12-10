@@ -31,7 +31,10 @@
 .text-titulo-azul {
   color: #2B549E;
 }
-
+.text-teste {
+   color: #1052B4;
+   font-weight: bold;
+}
 /* Botão Azul (Acompanhar) */
 .btn-prefeitura {
   background-color: #1052B4;
@@ -39,7 +42,7 @@
   border-radius: 8px;
   box-shadow: 0 3px 5px rgba(0, 0, 0, 0.2);
 }
-
+.text-titulo-azul
 .btn-prefeitura:hover {
   background-color: #0c3f8c;
   color: #FFFFFF;
@@ -76,4 +79,3 @@
   color: #FFFFFF !important;
   text-decoration: underline !important;
 }
-

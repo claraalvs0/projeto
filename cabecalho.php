@@ -75,8 +75,8 @@
      <!---A partir daqui é BARRA DE NAV -->
     <div class="container" style="max-width: 1100px;">  
     <ul class="nav justify-content-center gap-2 gap-md-4 py-2">
-        <li class="nav-item"><a class="nav-link fw-bold text-dark" href="#">Início</a></li>
-        <li class="nav-item"><a class="nav-link text-dark" href="#">Reclamações</a></li>
+        <li class="nav-item"><a class="nav-link fw-bold text-dark" href="index.php">Início</a></li>
+        <li class="nav-item"><a class="nav-link text-dark" href="reclamacoes.html.php">Reclamações</a></li>
         <li class="nav-item"><a class="nav-link text-dark" href="#">Sugestões</a></li>
         <li class="nav-item"><a class="nav-link text-dark" href="#">Acompanhar Solicitações</a></li>
       </ul>
