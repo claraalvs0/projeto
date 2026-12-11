@@ -36,15 +36,15 @@ $reclamacoesa = $comando->fetchAll(PDO::FETCH_ASSOC);
         </div>
     </div>
 
-    <div class="row align-items-end g-3">
+        <div class="row align-items-end g-3">
         <div class="col-md-4">
             <label for="dataInicio" class="form-label">Data inicial</label>
-            <input type="date" class="form-control" id="dataInicio" name="dataInicio">
+            <input type="date" class="form-control" id="dataInicio" name="dataInicio" readonly>
         </div>
 
         <div class="col-md-4">
             <label for="dataFinal" class="form-label">Data final</label>
-            <input type="date" class="form-control" id="dataFinal" name="dataFinal">
+            <input type="date" class="form-control" id="dataFinal" name="dataFinal" readonly>
         </div>
 
         <div class="col-md-4">
@@ -75,7 +75,8 @@ $reclamacoesa = $comando->fetchAll(PDO::FETCH_ASSOC);
         <td>
             <button class="btn btn-prefeitura" type="button" onclick="acompanhar(this)"
             data-id="<?= $r['id.Reclamacao'] ?>" data-categoria="<?= $r['categoria']?>"
-            data-assunto="<?= $r['assunto'] ?>" data-sugestao="<?= $r['sugestao']?>"
+            data-assunto="<?= $r['assunto'] ?>" data-descricao="<?= $r['descricao']?>"
+            data-sugestao="<?= $r['sugestao']?>" data-protocolo="<?= $r['protocolo']?>"
             data-bairro="<?= $r['bairro'] ?>" data-rua="<?= $r['rua']?>"
             data-complemento="<?= $r['complemento'] ?>" data-foto="<?= $r['foto']?>"
             data-inicio="<?= $r['dataInicial'] ?>" data-fim="<?= $r['dataFinal']?>"
@@ -102,24 +103,110 @@ $reclamacoesa = $comando->fetchAll(PDO::FETCH_ASSOC);
 <!-- Rodapé -->
 <?php require_once("rodape.php") ?>
 <div class="modal" tabindex="-1" id="modalAcompanhar">
-  <div class="modal-dialog">
+  
+<div class="modal-dialog modal-lg">
     <div class="modal-content">
-      <div class="modal-header">
-        <h5 class="modal-title">Modal title</h5>
+      <div class="modal-header" style="">
+        <h5 class="modal-title w-100 text-center">ENCAMINHAMENTO DE  SOLICITAÇÕES</h5>
         <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
       </div>
       <div class="modal-body">
-        <p>Modal body text goes here.</p>
+        <form action="moderador.php" method="POST" enctype="multipart/form-data">
+                 <div class="mb-3">
+                     <label for="Protocolo" class="form-label">Protocolo</label>
+                    <input type="text" class="form-control" id="Protocolo" aria-describedby="Protocolo"
+                     name="Protocolo" readonly>
+                </div>        
+                <div class="row align-items-end g-3">
+                <div class="col-md-4">
+                    <label for="dataInicial" class="form-label">Data inicial</label>
+                    <input type="date" class="form-control" id="dataInicial" name="dataInicial" readonly>
+                </div>
+                <div class="mb-3">
+                    <label for="Categoria" class="form-label">Categoria</label>
+                    <select class="form-select" id="Categoria" aria-label="Categoria" name="Categoria">
+                        <option value="Água">Água</option>
+                        <option value="Educação">Educação</option>
+                        <option value="Iluminação Pública">Iluminação Pública</option>
+                        <option value="Limpeza Pública">Limpeza Pública</option>
+                        <option value="Saúde">Saúde</option>
+                    </select>
+                </div>
+                <div class="mb-3">
+                     <label for="Assunto" class="form-label">Assunto</label>
+                    <input type="text" class="form-control" id="Assunto" aria-describedby="Assunto"
+                     name="Assunto" readonly>
+                </div>
+                <div class="mb-3">
+                     <label for="Descrição" class="form-label">Descrição</label>
+                     <textarea class="form-control" id="Descrição" rows="3" name="Descricao" readonly></textarea>
+                </div>
+                <div class="mb-3">
+                     <label for="Sugestão" class="form-label">Sugestão</label>
+                     <textarea class="form-control" id="Sugestão" rows="3"  name="Sugestao" readonly></textarea>
+                </div>
+                <div class="mb-3">
+                     <label for="Bairro" class="form-label">Bairro</label>
+                    <input type="text" class="form-control" id="Bairro" aria-describedby="Bairro"
+                     name="Bairro" readonly>
+                </div>
+                <div class="mb-3">
+                     <label for="Rua" class="form-label">Rua</label>
+                    <input type="text" class="form-control" id="Rua" aria-describedby="Rua"
+                     name="Rua" readonly>
+                </div>
+                <div class="mb-3">
+                     <label for="Complemento" class="form-label">Complemento</label>
+                     <textarea class="form-control" id="Complemento" rows="3" name="Complemento" readonly></textarea>
+                </div>
+                    
+<!-- fim da alteração -->                    
+                <div class="mb-3">
+                    <label for="Foto" class="form-label">Foto</label>
+                    <div id="fotoContainer"></div>
+                </div>  
+                <div class="mb-3">
+                     <label for="Resposta" class="form-label">Resposta</label>
+                     <textarea class="form-control" id="Resposta" rows="3" name="Resposta"></textarea>
+                </div>
+                <div class="mb-3">                                  
+                  <input type="radio" class="form-check-input" name="Status" id="Encaminhado" value="Encaminhado" checked>    
+                  <label for="Encaminhado" class="form-check-label">Encaminhado</label>
+                  <input type="radio" class="form-check-input" style="margin-left: 20px;" name="Status" id="Cancelado" value="Cancelado" >
+                  <label class="form-check-label" for="Cancelado">Cancelado</label>
+                </div>           
+                <button type="submit" class="btn btn-primary" style="display: block; margin: 0 auto;">Salvar</button>
+            </form>
       </div>
-      <div class="modal-footer">
-        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
-        <button type="button" class="btn btn-primary">Save changes</button>
-      </div>
+      
     </div>
   </div>
 </div>
 <script>
     function acompanhar(botao){
+        const dados = botao.dataset;
+        document.getElementById("Protocolo").value = dados.protocolo;
+        document.getElementById("dataInicial").value = dados.inicio.substring(0,10);
+        document.getElementById("Categoria").value = dados.categoria;
+        document.getElementById("Assunto").value = dados.assunto;
+        document.getElementById("Descrição").value = dados.descricao;
+        document.getElementById("Sugestão").value = dados.sugestao;
+        document.getElementById("Bairro").value = dados.bairro;
+        document.getElementById("Rua").value = dados.rua;
+        document.getElementById("Complemento").value = dados.complemento;        
+        
+        //document.getElementById("Fim").value = dados.fim;
+        const fotoContainer = document.getElementById("fotoContainer");
+
+        if(dados.foto){
+            fotoContainer.innerHTML = ` <img src="./fotos/${dados.foto}"
+            class="img-fluid rounded"
+            style="max-height: 250px;">`;
+        }
+        else{
+            fotoContainer.innerHTML = "Nenhuma foto disponível.";
+        }
+
         const elemento = document.getElementById("modalAcompanhar");
         const modal = bootstrap.Modal.getOrCreateInstance(elemento);
         modal.show();
